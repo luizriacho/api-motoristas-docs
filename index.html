@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de Motoristas - Documentação Completa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            font-size: 1.5em;
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .method {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .url {
+            font-family: 'Courier New', monospace;
+            color: #2c3e50;
+        }
+        
+        .swagger-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        .success { background: #27ae60; }
+        .warning { background: #f39c12; }
+        .info { background: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 API de Motoristas</h1>
+            <p>Documentação Completa da API de Gestão de Desempenho de Motoristas</p>
+            <div style="margin-top: 20px;">
+                <span class="badge success">PRODUÇÃO</span>
+                <span class="badge info">ATIVA</span>
+                <span class="badge">v1.0.0</span>
+            </div>
+        </div>
+
+        <div class="info-cards">
+            <div class="card">
+                <h3>🔗 Informações da API</h3>
+                <p><strong>URL Base:</strong><br>
+                <code>https://api-motoristas-production.up.railway.app/api</code></p>
+                
+                <p><strong>Ambiente:</strong> Produção (Railway)</p>
+                <p><strong>Formato:</strong> REST API JSON</p>
+                <p><strong>Autenticação:</strong> Não requerida</p>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Endpoints Disponíveis</h3>
+                <div class="endpoint">
+                    <span class="method GET">GET</span>
+                    <span class="url">/movimentos/{sete_digitos_cpf}</span>
+                </div>
+                <p>Consulta dados completos do operador</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Como Usar</h3>
+                <p><strong>1.</strong> Use HTTP GET</p>
+                <p><strong>2.</strong> Substitua {sete_digitos_cpf} pelo CPF</p>
+                <p><strong>3.</strong> Receba dados em JSON</p>
+                <p><strong>Exemplo:</strong><br>
+                <code>GET /movimentos/0108277</code></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📋 Exemplo de Resposta Real</h3>
+            <pre style="background: #2c3e50; color: white; padding: 20px; border-radius: 8px; overflow-x: auto;">
+{
+  "chave_fun": "172",
+  "matricula": "267",
+  "nome": "RONALDO CIPRIANO ROQUE",
+  "sete_digitos_cpf": "0108277",
+  "periodo": "2025-09-01T00:00:00.000Z",
+  "media_pontos": "2.14",
+  "desempenho": "REGULAR",
+  "ranking": 232,
+  "data_movimento": "2025-09-30T00:00:00.000Z",
+  "veiculo": "2125",
+  "tipo_veiculo": "OF 1721 EURO V - SEM AR",
+  "media_abastecimento": "3.48",
+  "pontuacao_diaria": "10.00",
+  "cor_selo_diario": "DOURADO",
+  "meta_dourado": "3.39"
+}</pre>
+        </div>
+
+        <!-- Swagger UI Container -->
+        <div class="swagger-container">
+            <div id="swagger-ui"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-bundle.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone-preset.js"></script>
+    <script>
+        // Swagger/OpenAPI Configuration
+        const swaggerSpec = {
+            openapi: "3.0.0",
+            info: {
+                title: "API de Motoristas",
+                description: "API completa para gestão de desempenho de motoristas. Retorna dados em tempo real dos operadores.",
+                version: "1.0.0",
+                contact: {
+                    name: "Suporte Técnico",
+                    email: "suporte@empresa.com"
+                }
+            },
+            servers: [
+                {
+                    url: "https://api-motoristas-production.up.railway.app/api",
+                    description: "Servidor de Produção"
+                }
+            ],
+            paths: {
+                "/movimentos/{sete_digitos_cpf}": {
+                    get: {
+                        summary: "Consultar dados do operador",
+                        description: "Retorna todos os dados do operador incluindo informações cadastrais, desempenho e movimentos.",
+                        parameters: [
+                            {
+                                name: "sete_digitos_cpf",
+                                in: "path",
+                                required: true,
+                                description: "7 dígitos do CPF do operador",
+                                schema: {
+                                    type: "string",
+                                    pattern: "^[0-9]{7}$",
+                                    example: "0108277"
+                                }
+                            }
+                        ],
+                        responses: {
+                            "200": {
+                                description: "Dados do operador retornados com sucesso",
+                                content: {
+                                    "application/json": {
+                                        schema: {
+                                            type: "object",
+                                            properties: {
+                                                chave_fun: { type: "string", example: "172" },
+                                                matricula: { type: "string", example: "267" },
+                                                nome: { type: "string", example: "RONALDO CIPRIANO ROQUE" },
+                                                sete_digitos_cpf: { type: "string", example: "0108277" },
+                                                periodo: { type: "string", format: "date-time", example: "2025-09-01T00:00:00.000Z" },
+                                                media_pontos: { type: "string", example: "2.14" },
+                                                desempenho: { type: "string", example: "REGULAR" },
+                                                ranking: { type: "integer", example: 232 },
+                                                data_movimento: { type: "string", format: "date-time", example: "2025-09-30T00:00:00.000Z" },
+                                                veiculo: { type: "string", example: "2125" },
+                                                tipo_veiculo: { type: "string", example: "OF 1721 EURO V - SEM AR" },
+                                                media_abastecimento: { type: "string", example: "3.48" },
+                                                pontuacao_diaria: { type: "string", example: "10.00" },
+                                                cor_selo_diario: { type: "string", example: "DOURADO" },
+                                                meta_dourado: { type: "string", example: "3.39" }
+                                            }
+                                        },
+                                        examples: {
+                                            exemplo_real: {
+                                                summary: "Resposta Real da API",
+                                                value: {
+                                                    chave_fun: "172",
+                                                    matricula: "267",
+                                                    nome: "RONALDO CIPRIANO ROQUE",
+                                                    sete_digitos_cpf: "0108277",
+                                                    periodo: "2025-09-01T00:00:00.000Z",
+                                                    media_pontos: "2.14",
+                                                    desempenho: "REGULAR",
+                                                    ranking: 232,
+                                                    data_movimento: "2025-09-30T00:00:00.000Z",
+                                                    veiculo: "2125",
+                                                    tipo_veiculo: "OF 1721 EURO V - SEM AR",
+                                                    media_abastecimento: "3.48",
+                                                    pontuacao_diaria: "10.00",
+                                                    cor_selo_diario: "DOURADO",
+                                                    meta_dourado: "3.39"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "404": {
+                                description: "Operador não encontrado",
+                                content: {
+                                    "application/json": {
+                                        example: {
+                                            error: "Operador não encontrado para o CPF informado"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            components: {
+                schemas: {
+                    Operador: {
+                        type: "object",
+                        description: "Modelo completo do operador com dados mestres e de movimento",
+                        properties: {
+                            chave_fun: { type: "string", description: "Chave funcional do operador" },
+                            matricula: { type: "string", description: "Matrícula corporativa" },
+                            nome: { type: "string", description: "Nome completo do operador" },
+                            sete_digitos_cpf: { type: "string", description: "7 dígitos do CPF" },
+                            periodo: { type: "string", format: "date-time", description: "Período de referência" },
+                            media_pontos: { type: "string", description: "Média de pontos no período" },
+                            desempenho: { type: "string", description: "Classificação de desempenho" },
+                            ranking: { type: "integer", description: "Posição no ranking" },
+                            data_movimento: { type: "string", format: "date-time", description: "Data do movimento" },
+                            veiculo: { type: "string", description: "Código do veículo" },
+                            tipo_veiculo: { type: "string", description: "Tipo e modelo do veículo" },
+                            media_abastecimento: { type: "string", description: "Média de abastecimento" },
+                            pontuacao_diaria: { type: "string", description: "Pontuação diária" },
+                            cor_selo_diario: { type: "string", description: "Cor do selo diário" },
+                            meta_dourado: { type: "string", description: "Meta dourada" }
+                        }
+                    }
+                }
+            }
+        };
+
+        // Initialize Swagger UI
+        window.onload = function() {
+            window.ui = SwaggerUIBundle({
+                spec: swaggerSpec,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                plugins: [
+                    SwaggerUIBundle.plugins.DownloadUrl
+                ],
+                layout: "StandaloneLayout"
+            });
+        };
+    </script>
+</body>
+</html>
